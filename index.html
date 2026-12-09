@@ -140,6 +140,18 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
 .watch { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; text-decoration: none; background: var(--accent); color: #16202b; font: 700 .95rem/1 var(--font-display); padding: 12px 16px; transition: transform .2s ease; }
 .watch:hover { color: #16202b; transform: translateY(-2px); }
 .watch svg { width: 12px; height: 12px; }
+
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.proj { background: var(--surface); border: 1px solid var(--line); padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; transition: transform .25s ease, border-color .25s ease; }
+.proj:hover { transform: translateY(-3px); border-color: var(--accent); }
+.proj h3 { font-size: 1.08rem; font-weight: 700; }
+.proj p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+.proj .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 500 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+.pill { padding: 4px 6px; background: var(--accent-soft); color: var(--accent); }
+.pill.live { background: rgba(47,158,102,.16); color: #2f9e66; }
+.proj a { font: 600 .9rem/1 var(--font-body); }
+.built { margin-top: 12px; color: var(--muted); font-size: .88rem; }
+@media (max-width: 880px) { .projects { grid-template-columns: 1fr; } }
 /* ---------- Motion layer ---------- */
 #net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .wrap { position: relative; z-index: 1; }
@@ -201,6 +213,7 @@ section.seen h2::after { animation: rule .9s ease both; }
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#focus">Focus areas</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#certifications">Certifications</a>
       <a href="#awards">Awards</a>
@@ -229,6 +242,30 @@ section.seen h2::after { animation: rule .9s ease both; }
         <article><h3>AI in security operations</h3><p>AI-enabled threat intelligence, exposure management and SOC workflows, including agentic approaches.</p></article>
         <article><h3>AI platform security</h3><p>Securing machine learning and LLM systems, from local models to RAG pipelines.</p></article>
       </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="proj">
+          <div class="meta"><span class="pill">In progress</span></div>
+          <h3>SOC Alert Triage Agent</h3>
+          <p>An AI agent that triages security alerts with local LLMs, tested against synthetic alerts.</p>
+        </article>
+        <article class="proj">
+          <div class="meta"><span class="pill live">Live</span></div>
+          <h3>Quiz Quest</h3>
+          <p>Year 3 NAPLAN-style practice quizzes my son can work through on his own.</p>
+          <a href="https://manniethewall.github.io/naplan-practice/">Try it →</a>
+        </article>
+        <article class="proj">
+          <div class="meta"><span class="pill live">Live</span></div>
+          <h3>Sax Song Sheet</h3>
+          <p>Turns a song's notes into an alto sax practice sheet with fingering dots, sargam and lyrics.</p>
+          <a href="https://manniethewall.github.io/music-sax/">Try it →</a>
+        </article>
+      </div>
+      <p class="built">All built after hours with Claude Code.</p>
     </section>
 
     <section id="experience">
